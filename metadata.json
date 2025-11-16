@@ -1,0 +1,5 @@
+{
+  "name": "AI Report comparsion",
+  "description": "An intelligent web application that compares two reports (PowerPoint or Excel), highlights differences, and generates actionable recommendations to streamline the review process.",
+  "requestFramePermissions": []
+}
