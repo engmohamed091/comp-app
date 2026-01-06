@@ -6,6 +6,16 @@ export interface ComparisonChange {
   newContent: string[];
 }
 
+export interface ParsedSection {
+  title: string;
+  items: string[];
+}
+
+export interface ParsedReport {
+  sections: ParsedSection[];
+  language: string;
+}
+
 export interface Recommendation {
   section: string;
   direct: string;

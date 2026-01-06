@@ -103,7 +103,7 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({ result, onDownload }) =
             onClick={() => setActiveTab('recommendations')}
             className={`whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm ${activeTab === 'recommendations' ? 'border-indigo-500 text-indigo-600' : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 dark:text-slate-400 dark:hover:text-slate-200'}`}
           >
-            {isArabic ? 'التوصيات' : 'Recommendations'}
+            {isArabic ? 'التوصيات' : 'Recommendations (Unchanged Items)'}
           </button>
         </nav>
       </div>
@@ -212,6 +212,11 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({ result, onDownload }) =
 
         {activeTab === 'recommendations' && (
            <div className="space-y-4">
+            {result.recommendations.length === 0 && (
+              <p className="text-center text-slate-500 dark:text-slate-400 italic">
+                {isArabic ? 'لا توجد توصيات للعناصر غير المتغيرة.' : 'No recommendations for unchanged items were generated.'}
+              </p>
+            )}
             {result.recommendations.map((rec, index) => (
               <div key={index} className="p-5 bg-slate-50 dark:bg-slate-900/50 rounded-lg">
                 <h3 className="font-bold text-lg mb-3 text-slate-800 dark:text-slate-100 flex items-center gap-2">

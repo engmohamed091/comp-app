@@ -9,10 +9,10 @@ const Header: React.FC = () => {
         <AnalysisIcon className="h-10 w-10 text-indigo-500" />
         <div>
           <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white">
-            AI Report Comparator
+            Offline File Comparator
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Compare two reports to detect differences and generate actionable recommendations instantly.
+            Compare two files locally to highlight changes, unchanged items, and recommended actions.
           </p>
         </div>
       </div>
