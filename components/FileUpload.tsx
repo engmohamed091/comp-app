@@ -43,7 +43,7 @@ const FileUpload: React.FC<FileUploadProps> = ({ file, setFile, label }) => {
     setFile(null);
   }
 
-  const acceptedTypes = ".pptx,.xlsx,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+  const acceptedTypes = ".pptx,.xlsx,.docx,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 
   return (
     <div>
@@ -81,7 +81,7 @@ const FileUpload: React.FC<FileUploadProps> = ({ file, setFile, label }) => {
             <p className="text-sm text-slate-600 dark:text-slate-300">
               <span className="font-semibold text-indigo-600 dark:text-indigo-400">Click to upload</span> or drag and drop
             </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">PPTX or XLSX</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">PPTX, XLSX, or DOCX</p>
           </div>
         )}
       </div>

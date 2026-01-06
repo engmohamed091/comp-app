@@ -11,7 +11,7 @@ function App() {
         <ComparisonSection />
       </main>
       <footer className="text-center py-4 text-xs text-slate-500">
-        <p>&copy; 2024 AI Report Comparator. All rights reserved.</p>
+        <p>&copy; 2024 Offline File Comparator. All rights reserved.</p>
       </footer>
     </div>
   );

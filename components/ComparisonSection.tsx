@@ -58,14 +58,24 @@ const ComparisonSection: React.FC = () => {
   const [sortedFiles, setSortedFiles] = useState<{ old: File, new: File } | null>(null);
   const [progress, setProgress] = useState<{ percentage: number; message: string } | null>(null);
 
+  const getExtension = (file: File) => file.name.split('.').pop()?.toLowerCase() ?? '';
+  const supportedExtensions = ['pptx', 'xlsx', 'docx'];
 
   const handleCompare = useCallback(async () => {
     if (!file1 || !file2) {
       setError('Please upload both files to compare.');
       return;
     }
-    if (file1.type !== file2.type) {
-      setError('Please ensure both files are of the same type (.pptx or .xlsx).');
+    const extension1 = getExtension(file1);
+    const extension2 = getExtension(file2);
+
+    if (!supportedExtensions.includes(extension1) || !supportedExtensions.includes(extension2)) {
+      setError('Please upload a .pptx, .xlsx, or .docx file.');
+      return;
+    }
+
+    if (extension1 !== extension2) {
+      setError('Please ensure both files are of the same type (.pptx, .xlsx, or .docx).');
       return;
     }
 
@@ -100,10 +110,9 @@ const ComparisonSection: React.FC = () => {
         parseFile(newFile),
       ]);
       
-      setProgress({ percentage: 50, message: 'Step 3/4: Analyzing differences with AI...' });
-      const fileType = oldFile.name.toLowerCase().endsWith('.pptx') ? 'pptx' : 'xlsx';
+      setProgress({ percentage: 50, message: 'Step 3/4: Analyzing differences locally...' });
 
-      const comparisonResult = await compareReports(content1, content2, oldFile.name, newFile.name, fileType);
+      const comparisonResult = await compareReports(content1, content2, oldFile.name, newFile.name);
       
       setProgress({ percentage: 95, message: 'Step 4/4: Finalizing report...' });
       setResult(comparisonResult);
@@ -119,7 +128,7 @@ const ComparisonSection: React.FC = () => {
       console.error(err);
       const errorMessage = err.message.includes('Unsupported file type') 
             ? err.message 
-            : 'An error occurred during comparison. Please check your API key and file content, then try again.';
+            : 'An error occurred during comparison. Please check your file content and try again.';
       setError(errorMessage);
       setLoading(false);
       setProgress(null);
